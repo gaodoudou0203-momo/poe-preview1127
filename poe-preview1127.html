@@ -1,0 +1,536 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta name="x-poe-datastore-behavior" content="local_only"><meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://code.jquery.com https://unpkg.com https://d3js.org https://threejs.org https://cdn.plot.ly https://stackpath.bootstrapcdn.com https://maps.googleapis.com https://cdn.tailwindcss.com https://ajax.googleapis.com https://kit.fontawesome.com https://cdn.datatables.net https://maxcdn.bootstrapcdn.com https://code.highcharts.com https://tako-static-assets-production.s3.amazonaws.com https://www.youtube.com https://fonts.googleapis.com https://fonts.gstatic.com https://pfst.cf2.poecdn.net https://puc.poecdn.net https://i.imgur.com https://wikimedia.org https://*.icons8.com https://*.giphy.com https://picsum.photos https://images.unsplash.com; frame-src 'self' https://www.youtube.com https://trytako.com; child-src 'self'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests; block-all-mixed-content;">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PMO &amp; 业助组 · 奇妙感恩夜</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&amp;family=Noto+Sans+SC:wght@300;400;700&amp;display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --magic-blue: #090f28;
+            --magic-purple: #4b0082;
+            --disney-gold: #ffd700;
+            --text-light: #e0e6ed;
+            --card-bg: rgba(255, 255, 255, 0.1);
+            --card-border: rgba(255, 215, 0, 0.3);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background: radial-gradient(circle at 50% 0%, #2b1055 0%, #090f28 100%);
+            color: var(--text-light);
+            min-height: 100vh;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* 魔法星尘背景 */
+        .stars {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: 
+                radial-gradient(1px 1px at 10px 10px, white, transparent),
+                radial-gradient(2px 2px at 50px 50px, rgba(255,255,255,0.5), transparent),
+                radial-gradient(1px 1px at 100px 100px, white, transparent);
+            background-size: 200px 200px;
+            z-index: -1;
+            animation: twinkle 10s infinite linear;
+        }
+
+        @keyframes twinkle { from { background-position: 0 0; } to { background-position: 0 -200px; } }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* 标题区域 */
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .castle-logo {
+            font-size: 4rem;
+            margin-bottom: 10px;
+            display: inline-block;
+            filter: drop-shadow(0 0 15px var(--disney-gold));
+            animation: float 3s ease-in-out infinite;
+        }
+
+        h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 4rem;
+            color: var(--disney-gold);
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+            margin-bottom: 10px;
+        }
+
+        .sub-title {
+            font-size: 1.1rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            opacity: 0.8;
+            border-top: 1px solid rgba(255,255,255,0.3);
+            border-bottom: 1px solid rgba(255,255,255,0.3);
+            display: inline-block;
+            padding: 10px 30px;
+        }
+
+        /* 章节标题 */
+        .chapter-title {
+            text-align: center;
+            margin: 60px 0 40px;
+            font-size: 2rem;
+            color: #fff;
+            position: relative;
+        }
+        .chapter-title::before, .chapter-title::after {
+            content: '✨';
+            margin: 0 15px;
+            color: var(--disney-gold);
+        }
+
+        /* Part 1: 感谢 (许愿灯风格) */
+        .lantern-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .lantern-card {
+            background: linear-gradient(135deg, rgba(255, 165, 0, 0.1), rgba(255, 69, 0, 0.1));
+            border: 1px solid rgba(255, 165, 0, 0.4);
+            border-radius: 15px;
+            padding: 25px;
+            position: relative;
+            box-shadow: 0 0 20px rgba(255, 140, 0, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .lantern-card:hover { transform: translateY(-5px); box-shadow: 0 0 30px rgba(255, 140, 0, 0.3); }
+
+        .lantern-icon { font-size: 2rem; position: absolute; top: -15px; right: 15px; background: #090f28; padding: 5px; border-radius: 50%; border: 1px solid orange; }
+
+        .card-title { font-size: 1.2rem; color: #ffae42; margin-bottom: 15px; font-weight: bold; }
+        .card-content { font-size: 0.95rem; color: #ddd; }
+        .highlight { color: var(--disney-gold); font-weight: bold; }
+
+        /* Part 1: 委屈 (魔镜风格) */
+        .mirror-section {
+            background: rgba(0, 0, 0, 0.3);
+            border: 2px solid #4a4a4a;
+            border-radius: 20px;
+            padding: 30px;
+            margin-top: 40px;
+            position: relative;
+        }
+        
+        .mirror-title { color: #a8a8a8; font-size: 1.5rem; text-align: center; margin-bottom: 20px; font-family: 'Great Vibes', cursive; }
+
+        .grievance-item {
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px dashed #555;
+        }
+        .grievance-text { font-style: italic; color: #ccc; margin-bottom: 10px; padding-left: 15px; border-left: 3px solid #666; }
+        .magic-solution { 
+            background: rgba(75, 0, 130, 0.4); 
+            padding: 10px 15px; 
+            border-radius: 8px; 
+            font-size: 0.9rem; 
+            color: #e0b0ff;
+            display: flex;
+            align-items: center;
+        }
+        .magic-solution::before { content: '🪄'; margin-right: 10px; font-size: 1.2rem; }
+
+        /* Part 2: 英雄卡牌 (Masonry Layout) */
+        .hero-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .hero-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-card:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--disney-gold);
+            transform: scale(1.02);
+        }
+
+        /* 米奇头装饰 */
+        .mickey-bg {
+            position: absolute;
+            top: -20px; right: -20px;
+            width: 100px; height: 100px;
+            opacity: 0.05;
+            background: white;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        .mickey-bg::before, .mickey-bg::after {
+            content: ''; position: absolute; top: -30px; width: 60px; height: 60px; background: inherit; border-radius: 50%;
+        }
+        .mickey-bg::before { left: -20px; }
+        .mickey-bg::after { right: -20px; }
+
+        .hero-header { display: flex; align-items: center; margin-bottom: 15px; }
+        .hero-avatar { 
+            width: 50px; height: 50px; 
+            background: var(--disney-gold); 
+            color: #000;
+            border-radius: 50%; 
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-right: 15px;
+            box-shadow: 0 0 10px var(--disney-gold);
+        }
+        .hero-info h3 { font-size: 1.2rem; color: #fff; }
+        .hero-tag { font-size: 0.8rem; color: var(--disney-gold); text-transform: uppercase; letter-spacing: 1px; }
+        
+        .hero-quote {
+            font-size: 0.9rem;
+            color: #ccc;
+            line-height: 1.6;
+            margin-top: 10px;
+        }
+
+        /* Part 3: 预言卷轴 (结束语) */
+        .scroll-container {
+            background: linear-gradient(to right, #fdfbfb, #ebedee);
+            color: #333;
+            padding: 40px;
+            border-radius: 5px;
+            position: relative;
+            margin-top: 50px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        
+        /* 卷轴两端 */
+        .scroll-container::before, .scroll-container::after {
+            content: ''; position: absolute; top: 0; bottom: 0; width: 30px;
+            background: linear-gradient(to right, #d4af37, #fddb92, #d4af37);
+            border-radius: 5px;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.3);
+        }
+        .scroll-container::before { left: -15px; }
+        .scroll-container::after { right: -15px; }
+
+        .scroll-title {
+            text-align: center;
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.5rem;
+            color: #b21f1f;
+            margin-bottom: 20px;
+        }
+
+        .prophecy-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .prophecy-item {
+            text-align: center;
+            padding: 10px;
+        }
+        .prophecy-icon { font-size: 2.5rem; margin-bottom: 10px; display: block; }
+        .prophecy-text { font-weight: bold; color: #2c3e50; margin-bottom: 5px; }
+        .prophecy-desc { font-size: 0.85rem; color: #555; }
+
+        /* 底部 */
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* 移动端适配 */
+        @media (max-width: 600px) {
+            h1 { font-size: 3rem; }
+            .scroll-container { padding: 20px; }
+            .scroll-container::before, .scroll-container::after { width: 15px; left: -7px; right: -7px; }
+        }
+    </style>
+<script src="https://puc.poecdn.net/authenticated_preview_page/syncedState.3f7572448765332f3047.js"></script></head>
+<body>
+
+    <div class="stars"></div>
+
+    <div class="container">
+        <header>
+            <div class="castle-logo">🏰</div>
+            <h1>PMO &amp; 业助组</h1>
+            <div class="sub-title">Thanksgiving 2025 · A Magical Journey</div>
+        </header>
+
+        <!-- 第一环节：向外 -->
+        <div class="chapter-title">Part I: The Whispering Woods <br><span style="font-size:1rem; opacity:0.7;">(我和别人)</span></div>
+        
+        <!-- 感谢部分 -->
+        <h3 style="text-align: center; color: #ffae42; margin-bottom: 20px;">✨ Lanterns of Gratitude (感恩时刻)</h3>
+        <div class="lantern-grid">
+            <div class="lantern-card">
+                <div class="lantern-icon">💡</div>
+                <div class="card-title">To: Mentor &amp; Leader</div>
+                <div class="card-content">
+                    感谢信任与机会（明星项目/AI创新）。<br>
+                    特别感谢 <span class="highlight">王召</span>，虽然严厉，但提供了宝贵的框架性思路，直击核心。
+                </div>
+            </div>
+            <div class="lantern-card">
+                <div class="lantern-icon">🤝</div>
+                <div class="card-title">To: Partners</div>
+                <div class="card-content">
+                    感谢 <span class="highlight">金平</span> 在生病期间的悉心照顾。<br>
+                    感谢 <span class="highlight">红红</span> 的Backup，<span class="highlight">帅旗</span> 的业务指导。<br>
+                    感谢所有协同方的包容与尊重。
+                </div>
+            </div>
+            <div class="lantern-card">
+                <div class="lantern-icon">💖</div>
+                <div class="card-title">To: Myself</div>
+                <div class="card-content">
+                    感谢那个面对短板依然选择勇敢成长的自己。<br>
+                    <span style="font-size: 0.8rem; opacity: 0.8;">—— From 红红 &amp; Everyone</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 委屈部分 -->
+        <div class="mirror-section">
+            <div class="mirror-title">The Mirror of Reflection (真理魔镜)</div>
+            
+            <div class="grievance-item">
+                <div class="grievance-text">“我做到了，但没有被看到。这种无力感让我委屈。”</div>
+                <div class="magic-solution">
+                    魔法解药：了解汇报对象的痛点，按对方的思路解决问题。学会“被看见”的小技巧。
+                </div>
+            </div>
+            
+            <div class="grievance-item">
+                <div class="grievance-text">“找不到讲理的地方，或者觉得自己本可以做得更好。”</div>
+                <div class="magic-solution">
+                    魔法解药：拒绝默默忍受。请随沟通，团队永远是你的后盾支持。
+                </div>
+            </div>
+        </div>
+
+        <!-- 第二环节：向内 -->
+        <div class="chapter-title">Part II: Hall of Heroes <br><span style="font-size:1rem; opacity:0.7;">(我和自己 · 2025年度总结)</span></div>
+        
+        <div class="hero-grid">
+            <!-- 张磊 -->
+            <div class="hero-card">
+                <div class="mickey-bg"></div>
+                <div class="hero-header">
+                    <div class="hero-avatar">磊</div>
+                    <div class="hero-info">
+                        <h3>张磊</h3>
+                        <div class="hero-tag">The Balancer · 业务负责人</div>
+                    </div>
+                </div>
+                <div class="hero-quote">"保持敬畏，持续迭代。身心要'轻盈'，拒绝内耗。"</div>
+            </div>
+
+            <!-- 帅旗 -->
+            <div class="hero-card">
+                <div class="mickey-bg"></div>
+                <div class="hero-header">
+                    <div class="hero-avatar">旗</div>
+                    <div class="hero-info">
+                        <h3>帅旗</h3>
+                        <div class="hero-tag">The Connector · 江湖气</div>
+                    </div>
+                </div>
+                <div class="hero-quote">"走出小团队，建立跨部门的'江湖'情谊，让工作推进更顺畅。"</div>
+            </div>
+
+            <!-- 王召 -->
+            <div class="hero-card">
+                <div class="mickey-bg"></div>
+                <div class="hero-header">
+                    <div class="hero-avatar">召</div>
+                    <div class="hero-info">
+                        <h3>王召</h3>
+                        <div class="hero-tag">The Leader · 管理转型</div>
+                    </div>
+                </div>
+                <div class="hero-quote">"从个人效率到团队成长。尊重每个人的节奏，关注长处。"</div>
+            </div>
+
+            <!-- 冯晨 -->
+            <div class="hero-card">
+                <div class="mickey-bg"></div>
+                <div class="hero-header">
+                    <div class="hero-avatar">晨</div>
+                    <div class="hero-info">
+                        <h3>冯晨</h3>
+                        <div class="hero-tag">The Architect · 结构化</div>
+                    </div>
+                </div>
+                <div class="hero-quote">"成长迅速，正在攻克结构化汇报与业务机制的挑战。"</div>
+            </div>
+
+            <!-- 红红 -->
+            <div class="hero-card">
+                <div class="mickey-bg"></div>
+                <div class="hero-header">
+                    <div class="hero-avatar">红</div>
+                    <div class="hero-info">
+                        <h3>红红</h3>
+                        <div class="hero-tag">The Warrior · 坚韧成长</div>
+                    </div>
+                </div>
+                <div class="hero-quote">"从0到1带项目。压力炼就了忍耐力，目标感前所未有的强。"</div>
+            </div>
+
+            <!-- 春燕 -->
+            <div class="hero-card">
+                <div class="mickey-bg"></div>
+                <div class="hero-header">
+                    <div class="hero-avatar">燕</div>
+                    <div class="hero-info">
+                        <h3>春燕</h3>
+                        <div class="hero-tag">The Futurist · AI探索</div>
+                    </div>
+                </div>
+                <div class="hero-quote">"穿越迷茫，通过痛苦的目标对齐找到方向。未来是AI应用。"</div>
+            </div>
+
+            <!-- 家乐 -->
+            <div class="hero-card">
+                <div class="mickey-bg"></div>
+                <div class="hero-header">
+                    <div class="hero-avatar">乐</div>
+                    <div class="hero-info">
+                        <h3>家乐</h3>
+                        <div class="hero-tag">The Apprentice · 职场Cosplay</div>
+                    </div>
+                </div>
+                <div class="hero-quote">"正在学习与AI共生，感谢具体的执行指导。"</div>
+            </div>
+
+            <!-- 心怡 -->
+            <div class="hero-card">
+                <div class="mickey-bg"></div>
+                <div class="hero-header">
+                    <div class="hero-avatar">怡</div>
+                    <div class="hero-info">
+                        <h3>心怡</h3>
+                        <div class="hero-tag">The Explorer · 自驱</div>
+                    </div>
+                </div>
+                <div class="hero-quote">"保持好奇心，不要停下来。关键词：自驱与探索。"</div>
+            </div>
+
+             <!-- 微微 -->
+             <div class="hero-card">
+                <div class="mickey-bg"></div>
+                <div class="hero-header">
+                    <div class="hero-avatar">微</div>
+                    <div class="hero-info">
+                        <h3>微微</h3>
+                        <div class="hero-tag">The Believer · 凝聚力</div>
+                    </div>
+                </div>
+                <div class="hero-quote">"大胆求助，不必担心麻烦别人。团队就在身后。"</div>
+            </div>
+
+            <!-- 梓晴 -->
+            <div class="hero-card">
+                <div class="mickey-bg"></div>
+                <div class="hero-header">
+                    <div class="hero-avatar">晴</div>
+                    <div class="hero-info">
+                        <h3>梓晴</h3>
+                        <div class="hero-tag">The Rose · 温柔进攻</div>
+                    </div>
+                </div>
+                <div class="hero-quote">"突破I人限制。少用情绪，多用数据。盯紧每个节点。"</div>
+            </div>
+
+            <!-- 梦苑 -->
+            <div class="hero-card">
+                <div class="mickey-bg"></div>
+                <div class="hero-header">
+                    <div class="hero-avatar">苑</div>
+                    <div class="hero-info">
+                        <h3>梦苑</h3>
+                        <div class="hero-tag">The Solver · 主动出击</div>
+                    </div>
+                </div>
+                <div class="hero-quote">"问题一冒头就介入。靠逻辑和同理心解决沟通难题。"</div>
+            </div>
+
+            <!-- 金平 -->
+            <div class="hero-card">
+                <div class="mickey-bg"></div>
+                <div class="hero-header">
+                    <div class="hero-avatar">金</div>
+                    <div class="hero-info">
+                        <h3>金平</h3>
+                        <div class="hero-tag">The Scribe · 结构化输出</div>
+                    </div>
+                </div>
+                <div class="hero-quote">"倒逼自己将经验进行结构化、系统化的梳理。"</div>
+            </div>
+        </div>
+
+        <!-- 第三环节：结束语 -->
+        <div class="scroll-container">
+            <div class="scroll-title">The Castle's Decree (未来预言)</div>
+            <div class="prophecy-grid">
+                <div class="prophecy-item">
+                    <span class="prophecy-icon">🤖</span>
+                    <div class="prophecy-text">拥抱 AI</div>
+                    <div class="prophecy-desc">与AI共生，提升价值，避免被替代。</div>
+                </div>
+                <div class="prophecy-item">
+                    <span class="prophecy-icon">🗣️</span>
+                    <div class="prophecy-text">拒绝内耗</div>
+                    <div class="prophecy-desc">痛苦要表达，沟通要主动。我们随时敞开。</div>
+                </div>
+                <div class="prophecy-item">
+                    <span class="prophecy-icon">🦋</span>
+                    <div class="prophecy-text">角色蜕变</div>
+                    <div class="prophecy-desc">Mentor包容差异，新人多问多对齐。</div>
+                </div>
+                <div class="prophecy-item">
+                    <span class="prophecy-icon">🌟</span>
+                    <div class="prophecy-text">被看见</div>
+                    <div class="prophecy-desc">不做隐形人，让你的价值闪闪发光。</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>Made with ❤️ &amp; Magic for PMO &amp; BA Group</p>
+        <p style="font-family: 'Great Vibes', cursive; font-size: 1.5rem; margin-top: 10px;">See you in 2026!</p>
+    </footer>
+
+
+
+</body></html>
